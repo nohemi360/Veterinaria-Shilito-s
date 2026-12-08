@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veterinaria Shilito's - Cuidado con Amor</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- NOTIFICACIÓN VISUAL -->
+    <div id="toastNotif" class="toast-notificacion hidden" role="status" aria-live="polite"></div>
+
+    <!-- ENCABEZADO Y NAVEGACIÓN -->
+    <header class="header-principal">
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="logo1.png" alt="Logo Veterinaria Shilito's" class="logo-img">
+                <span class="logo-titulo">Veterinaria Shilito's</span>
+            </div>
+            <nav class="nav-desktop">
+                <a href="#servicios" class="nav-link">Servicios</a>
+                <a href="#citas" class="nav-link">Agendar Cita</a>
+                <a href="#mi-cuenta" class="nav-link">Mi Cuenta</a>
+                <a href="#puntos" class="nav-link">ShiloPuntos</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+            </nav>
+            <div class="header-acciones-derecha">
+                <a href="#mi-cuenta" id="headerCuentaBtn" class="cuenta-header-pill">
+                    <i class="fa-solid fa-user"></i> <span id="headerCuentaLabel">Crear Cuenta</span>
+                </a>
+                <a href="#citas" class="btn-agendar-header">
+                    <i class="fa-solid fa-calendar-check"></i> Agendar
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN HERO -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="hero-texto">
+                <span class="hero-badge">¡El mejor cuidado para tu mascota!</span>
+                <h1 class="hero-titulo">Bienvenido a Veterinaria Shilito's</h1>
+                <p class="hero-descripcion">Ofrecemos la mejor atención médica y servicios de estética para mantener a tus mascotas felices y saludables.</p>
+                <div class="hero-botones">
+                    <a href="#citas" class="btn-primario">
+                        <i class="fa-solid fa-paw"></i> Agendar Servicios
+                    </a>
+                    <a href="#mi-cuenta" class="btn-secundario">
+                        <i class="fa-solid fa-user-check"></i> Mi Cuenta y Citas
+                    </a>
+                </div>
+            </div>
+            <div class="hero-card-wrapper">
+                <div class="hero-card-shiloh">
+                    <img src="logo1.png" alt="Logo Shilito's" class="hero-card-img">
+                    <h3>Shiloh nos inspira</h3>
+                    <p>Calidad, cariño y la mejor tecnología veterinaria al servicio de tus peluditos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- CATÁLOGO DE SERVICIOS Y DISPONIBILIDAD -->
+        <section id="servicios">
+            <div class="seccion-header">
+                <h2 class="seccion-titulo">Nuestros Servicios</h2>
+                <p class="seccion-subtitulo">Consulta los servicios médicos y de estética disponibles actualmente</p>
+            </div>
+
+            <div class="servicios-grid">
+                <article class="servicio-card">
+                    <div class="servicio-card-header">
+                        <i class="fa-solid fa-user-nurse"></i>
+                        <h3>Servicios Médicos</h3>
+                    </div>
+                    <ul class="servicio-lista" id="listaServiciosMedicos">
+                        <li class="servicio-item">
+                            <div>
+                                <span class="servicio-nombre">Chequeo General</span>
+                                <span class="servicio-desc">Revisión física completa y diagnósticos</span>
+                            </div>
+                            <span class="badge-available">Disponible</span>
+                        </li>
+                        <li class="servicio-item">
+                            <div>
+                                <span class="servicio-nombre">Esterilización</span>
+                                <span class="servicio-desc">Cirugía ambulatoria bajo cita previa</span>
+                            </div>
+                            <span class="badge-available">Disponible</span>
+                        </li>
+                        <li class="servicio-item">
+                            <div>
+                                <span class="servicio-nombre">Tratamientos Especializados</span>
+                                <span class="servicio-desc">Tratamiento para enfermedades crónicas</span>
+                            </div>
+                            <span class="badge-unavailable">Agotado Temporalmente</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="servicio-card">
+                    <div class="servicio-card-header">
+                        <i class="fa-solid fa-scissors"></i>
+                        <h3>Servicios de Estética</h3>
+                    </div>
+                    <ul class="servicio-lista" id="listaServiciosEstetica">
+                        <li class="servicio-item">
+                            <div>
+                                <span class="servicio-nombre">Baño Sanitario y Medicado</span>
+                                <span class="servicio-desc">Incluye secado y cepillado especial</span>
+                            </div>
+                            <span class="badge-available">Disponible</span>
+                        </li>
+                        <li class="servicio-item">
+                            <div>
+                                <span class="servicio-nombre">Corte de Pelo y Peinado</span>
+                                <span class="servicio-desc">Estilos según la raza de tu mascota</span>
+                            </div>
+                            <span class="badge-available">Disponible</span>
+                        </li>
+                        <li class="servicio-item">
+                            <div>
+                                <span class="servicio-nombre">Corte de Uñas y Oídos</span>
+                                <span class="servicio-desc">Cuidado e higiene preventiva</span>
+                            </div>
+                            <span class="badge-available">Disponible</span>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- AGENDAR CITAS, CUENTA DE USUARIO Y CITAS AGENDADAS -->
+        <section id="citas" class="citas-container">
+            <div class="citas-wrapper">
+                <div class="seccion-header">
+                    <h2 class="seccion-titulo">Agendar Cita</h2>
+                    <p class="seccion-subtitulo">Selecciona tu servicio para consultar descuentos exclusivos</p>
+                </div>
+
+                <form id="appointmentForm" class="form-citas">
+                    <div class="form-group">
+                        <label for="ownerInput" class="form-label">Nombre del dueño</label>
+                        <input id="ownerInput" type="text" required placeholder="Ej. Nohemí González" class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="petInput" class="form-label">Nombre de la mascota</label>
+                        <input id="petInput" type="text" required placeholder="Ej. Shiloh" class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serviceSelect" class="form-label">Selecciona el Servicio</label>
+                        <select id="serviceSelect" class="form-select" required>
+                            <option value="">-- Selecciona un servicio --</option>
+                            <option value="chequeo">Chequeo General (Disponible)</option>
+                            <option value="esterilizacion">Esterilización (Disponible)</option>
+                            <option value="bano">Baño Medicado (Disponible)</option>
+                            <option value="corte">Corte de Pelo y Peinado (Disponible)</option>
+                            <option value="unas">Corte de Uñas / Oídos (Disponible)</option>
+                            <option value="tratamiento" disabled>Tratamientos Especializados (No disponible)</option>
+                        </select>
+                    </div>
+
+                    <!-- BANNER DINÁMICO DE DESCUENTO -->
+                    <div id="discountBanner" class="discount-banner hidden">
+                        <i class="fa-solid fa-tags"></i>
+                        <div>
+                            <h4 id="discountTitle">¡Oferta Especial!</h4>
+                            <p id="discountDesc">Aprovecha un beneficio exclusivo en tu cita agendada hoy.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dateInput" class="form-label">Fecha</label>
+                            <input id="dateInput" type="date" required class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="timeInput" class="form-label">Hora</label>
+                            <input id="timeInput" type="time" required class="form-input">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit-cita">
+                        Confirmar Cita y Ganar Puntos
+                    </button>
+                </form>
+
+                <!-- CUENTA DE USUARIO (CREAR CUENTA / INICIAR SESIÓN / EDITAR / ELIMINAR) -->
+                <div id="mi-cuenta" class="cuenta-card-integrada">
+                    <div class="cuenta-card-top">
+                        <div>
+                            <h3><i class="fa-solid fa-user-circle"></i> Cuenta de Usuario</h3>
+                            <p class="servicio-desc" id="cuentaSubtituloEstado">Crea tu cuenta o inicia sesión para consultar tus citas agendadas y administrar tus datos.</p>
+                        </div>
+                        <div class="cuenta-switch-tabs" id="cuentaTabs">
+                            <button type="button" class="btn-filtro activo" data-modo="registro">Crear cuenta</button>
+                            <button type="button" class="btn-filtro" data-modo="login">Iniciar sesión</button>
+                        </div>
+                    </div>
+
+                    <!-- Formulario Crear Cuenta (INSERT) -->
+                    <form id="formCrearCuenta" class="cuenta-grid-form">
+                        <div class="form-group">
+                            <label for="regNombre" class="form-label">Nombre completo</label>
+                            <input id="regNombre" type="text" required placeholder="Ej. Sofía López" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="regCorreo" class="form-label">Correo electrónico</label>
+                            <input id="regCorreo" type="email" required placeholder="sofia@correo.com" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="regTelefono" class="form-label">Teléfono</label>
+                            <input id="regTelefono" type="tel" required placeholder="8112345678" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword" class="form-label">Contraseña</label>
+                            <input id="regPassword" type="password" required minlength="4" placeholder="Mínimo 4 caracteres" class="form-input">
+                        </div>
+                        <button type="submit" class="btn-submit-cita">Crear Cuenta</button>
+                    </form>
+
+                    <!-- Formulario Iniciar Sesión (SELECT) -->
+                    <form id="formIniciarSesion" class="cuenta-grid-form hidden">
+                        <div class="form-group">
+                            <label for="loginCorreo" class="form-label">Correo electrónico</label>
+                            <input id="loginCorreo" type="email" required placeholder="tu@correo.com" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword" class="form-label">Contraseña</label>
+                            <input id="loginPassword" type="password" required placeholder="Tu contraseña" class="form-input">
+                        </div>
+                        <button type="submit" class="btn-submit-cita">Entrar a Mi Cuenta</button>
+                    </form>
+
+                    <!-- Panel de Sesión Activa -->
+                    <div id="sesionUsuarioPanel" class="sesion-usuario-panel hidden">
+                        <div class="sesion-usuario-datos">
+                            <strong id="sesionNombreText">Usuario</strong>
+                            <div class="servicio-desc" id="sesionDetalleText">correo@ejemplo.com</div>
+                        </div>
+                        <div class="sesion-usuario-botones">
+                            <button type="button" id="btnToggleEditarCuenta" class="btn-filtro">
+                                <i class="fa-solid fa-pen"></i> Editar mis datos
+                            </button>
+                            <button type="button" id="btnEliminarCuenta" class="btn-peligro-suave">
+                                <i class="fa-solid fa-trash"></i> Eliminar cuenta
+                            </button>
+                            <button type="button" id="btnCerrarSesion" class="btn-filtro">
+                                Cerrar sesión
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Formulario Editar Datos de Cuenta (UPDATE) -->
+                    <div id="editarCuentaPanel" class="editar-cuenta-panel hidden">
+                        <form id="formEditarCuenta" class="cuenta-grid-form">
+                            <div class="form-group">
+                                <label for="editNombre" class="form-label">Nombre completo</label>
+                                <input id="editNombre" type="text" required class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="editCorreo" class="form-label">Correo electrónico</label>
+                                <input id="editCorreo" type="email" required class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="editTelefono" class="form-label">Teléfono</label>
+                                <input id="editTelefono" type="tel" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="editPassword" class="form-label">Nueva contraseña (opcional)</label>
+                                <input id="editPassword" type="password" placeholder="Dejar vacío para mantener" class="form-input">
+                            </div>
+                            <button type="submit" class="btn-submit-cita">Guardar Cambios</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- CITAS GUARDADAS EN BASE DE DATOS CON BUSCADOR, FILTROS Y CAMBIO DE ESTADO -->
+                <div class="agenda-registrada-box">
+                    <div class="agenda-header-controles">
+                        <div>
+                            <h3><i class="fa-solid fa-clipboard-list"></i> Citas Registradas</h3>
+                            <p class="servicio-desc" id="estadoConexionLabel">Sincronizando registro de citas...</p>
+                        </div>
+                        <div class="filtros-estado" id="filtrosEstado">
+                            <button type="button" class="btn-filtro activo" data-filtro="Todas">Todas</button>
+                            <button type="button" class="btn-filtro" data-filtro="Confirmada">Confirmadas</button>
+                            <button type="button" class="btn-filtro" data-filtro="Pendiente">Pendientes</button>
+                            <button type="button" class="btn-filtro" data-filtro="Completada">Completadas</button>
+                            <button type="button" class="btn-filtro" data-filtro="Cancelada">Canceladas</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <input id="buscadorCitasInput" type="text" class="form-input" placeholder="Buscar cita por nombre del dueño, mascota o servicio...">
+                    </div>
+
+                    <div id="listaCitasRegistradas" class="citas-lista-cards"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECOMPENSAS SHILOPUNTOS -->
+        <section id="puntos" class="puntos-container">
+            <div class="puntos-info">
+                <span class="hero-badge">Club de Fidelidad</span>
+                <h2 class="seccion-titulo" style="text-align: left;">Programa "ShiloPuntos"</h2>
+                <p class="seccion-subtitulo" style="text-align: left;">Cada vez que agendes una cita o realices un servicio con nosotros, acumulas puntos canjeables por premios y servicios gratis.</p>
+                <ul class="puntos-beneficios">
+                    <li><i class="fa-solid fa-check text-green"></i> +50 Puntos por agendar cita en línea</li>
+                    <li><i class="fa-solid fa-check text-green"></i> 100 Puntos = Limpieza de uñas gratis</li>
+                    <li><i class="fa-solid fa-check text-green"></i> 250 Puntos = Baño medicado sin costo</li>
+                </ul>
+                <div class="canje-acciones">
+                    <button type="button" class="btn-canje" data-costo="100" data-premio="Limpieza de uñas gratis">
+                        Canjear 100 pts (Limpieza de uñas)
+                    </button>
+                    <button type="button" class="btn-canje" data-costo="250" data-premio="Baño medicado sin costo">
+                        Canjear 250 pts (Baño medicado)
+                    </button>
+                </div>
+            </div>
+
+            <!-- TARJETA VIRTUAL DE SOCIO -->
+            <div class="puntos-tarjeta-wrapper">
+                <div class="tarjeta-socio">
+                    <div class="tarjeta-socio-header">
+                        <img src="logo1.png" alt="Logo Shilito's" class="tarjeta-logo">
+                        <span class="tarjeta-vip-badge">VIP MEMBER</span>
+                    </div>
+                    <p class="tarjeta-titular-label">Titular del Club</p>
+                    <h4 id="cardHolderName" class="tarjeta-titular-nombre">Nohemí González</h4>
+                    <div class="tarjeta-socio-footer">
+                        <div>
+                            <p class="tarjeta-titular-label">Puntos Acumulados</p>
+                            <span id="userPoints" class="tarjeta-puntos-val">150</span>
+                        </div>
+                        <div class="tarjeta-acciones-footer">
+                            <button id="addPointsBtn" type="button" class="btn-simular-puntos">
+                                + Simular Puntos
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE CONTACTO -->
+        <section id="contacto" class="contacto-grid">
+            <div class="contacto-card">
+                <i class="fa-solid fa-location-dot"></i>
+                <h4>Ubicación</h4>
+                <p>Cadereyta Jiménez, N.L., México</p>
+            </div>
+            <div class="contacto-card">
+                <i class="fa-solid fa-phone"></i>
+                <h4>Teléfono y WhatsApp</h4>
+                <p>+52 (81) 1234-5678</p>
+                <a href="https://wa.me/528112345678?text=Hola%20Veterinaria%20Shilito's,%20quiero%20agendar%20una%20cita." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-flotante">
+                    <i class="fa-brands fa-whatsapp"></i> Chat WhatsApp
+                </a>
+            </div>
+            <div class="contacto-card">
+                <i class="fa-solid fa-envelope"></i>
+                <h4>Correo Electrónico</h4>
+                <p>contacto@veterinariashilitos.com</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA (FOOTER) -->
+    <footer class="footer-principal">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img src="logo1.png" alt="logo1" class="footer-logo">
+                <span>© 2026 Veterinaria Shilito's - Todos los derechos reservados.</span>
+            </div>
+            <div class="footer-links">
+                <a href="#contacto">Privacidad</a>
+                <a href="#servicios">Términos del Servicio</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVIDAD JS CON CONEXIÓN A API PHP/MYSQL + RESPALDO LOCAL -->
+    <script>
+        const discounts = {
+            chequeo: { title: "¡15% DE DESCUENTO EN TU PRIMERA CONSULTA!", desc: "Obtén un 15% de descuento en el chequeo general agendando hoy mismo." },
+            esterilizacion: { title: "¡INCLUYE KIT DE RECUPERACIÓN GRATIS!", desc: "Tu cita de esterilización incluye el primer cambio de vendaje de regalo." },
+            bano: { title: "¡DESCUENTO EN BAÑO SANITARIO!", desc: "Añade corte de uñas por solo $30 adicionales al agendar baño." },
+            corte: { title: "¡PROMO ESTÉTICA PELUDITA!", desc: "10% de descuento en servicios de peinado estilizado." },
+            unas: { title: "¡OFERTA EXPRESS!", desc: "Servicio rápido de uñas y oídos con 20 ShiloPuntos de regalo." }
+        };
+
+        const serviceNames = {
+            chequeo: "Chequeo General",
+            esterilizacion: "Esterilización",
+            bano: "Baño Sanitario y Medicado",
+            corte: "Corte de Pelo y Peinado",
+            unas: "Corte de Uñas y Oídos"
+        };
+
+        const STORAGE_KEY = "shilitos_estado_v1";
+        const USUARIO_ACTIVO_KEY = "shilitos_usuario_activo_v1";
+        const USUARIOS_LOCALES_KEY = "shilitos_usuarios_locales_v1";
+
+        let estadoApp = {
+            cliente: { nombre: "Nohemí González", shilopuntos: 150 },
+            citas: [
+                {
+                    id: 101,
+                    dueno: "Nohemí González",
+                    mascota: "Shiloh",
+                    servicio_codigo: "bano",
+                    servicio_nombre: "Baño Sanitario y Medicado",
+                    fecha: new Date().toISOString().split("T")[0],
+                    hora: "10:30",
+                    estado: "Confirmada",
+                    puntos_ganados: 50
+                }
+            ]
+        };
+
+        let usuarioActivo = null;
+        let filtroActual = "Todas";
+        let terminoBusqueda = "";
+
+        const serviceSelect = document.getElementById("serviceSelect");
+        const discountBanner = document.getElementById("discountBanner");
+        const discountTitle = document.getElementById("discountTitle");
+        const discountDesc = document.getElementById("discountDesc");
+        const appointmentForm = document.getElementById("appointmentForm");
+        const ownerInput = document.getElementById("ownerInput");
+        const petInput = document.getElementById("petInput");
+        const dateInput = document.getElementById("dateInput");
+        const timeInput = document.getElementById("timeInput");
+        const userPoints = document.getElementById("userPoints");
+        const cardHolderName = document.getElementById("cardHolderName");
+        const addPointsBtn = document.getElementById("addPointsBtn");
+        const listaCitasRegistradas = document.getElementById("listaCitasRegistradas");
+        const estadoConexionLabel = document.getElementById("estadoConexionLabel");
+        const toastNotif = document.getElementById("toastNotif");
+        const buscadorCitasInput = document.getElementById("buscadorCitasInput");
+
+        const headerCuentaLabel = document.getElementById("headerCuentaLabel");
+        const cuentaSubtituloEstado = document.getElementById("cuentaSubtituloEstado");
+        const cuentaTabs = document.getElementById("cuentaTabs");
+        const formCrearCuenta = document.getElementById("formCrearCuenta");
+        const formIniciarSesion = document.getElementById("formIniciarSesion");
+        const sesionUsuarioPanel = document.getElementById("sesionUsuarioPanel");
+        const sesionNombreText = document.getElementById("sesionNombreText");
+        const sesionDetalleText = document.getElementById("sesionDetalleText");
+        const btnToggleEditarCuenta = document.getElementById("btnToggleEditarCuenta");
+        const btnEliminarCuenta = document.getElementById("btnEliminarCuenta");
+        const btnCerrarSesion = document.getElementById("btnCerrarSesion");
+        const editarCuentaPanel = document.getElementById("editarCuentaPanel");
+        const formEditarCuenta = document.getElementById("formEditarCuenta");
+
+        function mostrarToast(texto, esError = false) {
+            toastNotif.textContent = texto;
+            toastNotif.classList.toggle("error", esError);
+            toastNotif.classList.remove("hidden");
+            clearTimeout(mostrarToast._timer);
+            mostrarToast._timer = setTimeout(() => {
+                toastNotif.classList.add("hidden");
+            }, 3500);
+        }
+
+        function guardarLocal() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(estadoApp));
+            } catch (_) {}
+        }
+
+        function cargarLocal() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.cliente && Array.isArray(parsed.citas)) {
+                        estadoApp = parsed;
+                    }
+                }
+            } catch (_) {}
+        }
+
+        function obtenerUsuariosLocales() {
+            try {
+                const raw = localStorage.getItem(USUARIOS_LOCALES_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function guardarUsuariosLocales(lista) {
+            try {
+                localStorage.setItem(USUARIOS_LOCALES_KEY, JSON.stringify(lista));
+            } catch (_) {}
+        }
+
+        function guardarUsuarioActivo(usuario) {
+            usuarioActivo = usuario;
+            try {
+                if (usuario) {
+                    localStorage.setItem(USUARIO_ACTIVO_KEY, JSON.stringify(usuario));
+                } else {
+                    localStorage.removeItem(USUARIO_ACTIVO_KEY);
+                }
+            } catch (_) {}
+        }
+
+        function cargarUsuarioActivo() {
+            try {
+                const raw = localStorage.getItem(USUARIO_ACTIVO_KEY);
+                usuarioActivo = raw ? JSON.parse(raw) : null;
+            } catch (_) {
+                usuarioActivo = null;
+            }
+        }
+
+        function actualizarInterfazCuenta() {
+            if (usuarioActivo && usuarioActivo.nombre_completo) {
+                headerCuentaLabel.textContent = usuarioActivo.nombre_completo.split(" ")[0];
+                cuentaTabs.classList.add("hidden");
+                formCrearCuenta.classList.add("hidden");
+                formIniciarSesion.classList.add("hidden");
+                sesionUsuarioPanel.classList.remove("hidden");
+                sesionNombreText.textContent = usuarioActivo.nombre_completo;
+                sesionDetalleText.textContent = `${usuarioActivo.correo}${usuarioActivo.telefono ? " · Tel: " + usuarioActivo.telefono : ""}`;
+                cuentaSubtituloEstado.textContent = `Sesión iniciada. Aquí tienes las ${estadoApp.citas.length} cita(s) agendada(s) en la clínica.`;
+
+                cardHolderName.textContent = usuarioActivo.nombre_completo;
+                if (!ownerInput.value.trim()) {
+                    ownerInput.value = usuarioActivo.nombre_completo;
+                }
+
+                document.getElementById("editNombre").value = usuarioActivo.nombre_completo || "";
+                document.getElementById("editCorreo").value = usuarioActivo.correo || "";
+                document.getElementById("editTelefono").value = usuarioActivo.telefono || "";
+            } else {
+                headerCuentaLabel.textContent = "Crear Cuenta";
+                cuentaTabs.classList.remove("hidden");
+                sesionUsuarioPanel.classList.add("hidden");
+                editarCuentaPanel.classList.add("hidden");
+
+                const modoLogin = document.querySelector('#cuentaTabs .btn-filtro[data-modo="login"]')?.classList.contains("activo");
+                formCrearCuenta.classList.toggle("hidden", Boolean(modoLogin));
+                formIniciarSesion.classList.toggle("hidden", !modoLogin);
+                cuentaSubtituloEstado.textContent = "Crea tu cuenta o inicia sesión para consultar tus citas agendadas y administrar tus datos.";
+                cardHolderName.textContent = estadoApp.cliente.nombre || "Nohemí González";
+            }
+        }
+
+        function renderizarTodo() {
+            userPoints.textContent = estadoApp.cliente.shilopuntos;
+            actualizarInterfazCuenta();
+
+            let filtradas = filtroActual === "Todas"
+                ? estadoApp.citas
+                : estadoApp.citas.filter(c => c.estado === filtroActual);
+
+            if (terminoBusqueda.trim() !== "") {
+                const q = terminoBusqueda.trim().toLowerCase();
+                filtradas = filtradas.filter(c =>
+                    (c.dueno || "").toLowerCase().includes(q) ||
+                    (c.mascota || "").toLowerCase().includes(q) ||
+                    (c.servicio_nombre || "").toLowerCase().includes(q)
+                );
+            }
+
+            if (!filtradas.length) {
+                listaCitasRegistradas.innerHTML = `<p class="servicio-desc">No se encontraron citas registradas con los criterios actuales.</p>`;
+                return;
+            }
+
+            listaCitasRegistradas.innerHTML = filtradas.map(cita => `
+                <div class="cita-item-card" data-id="${cita.id}">
+                    <div class="cita-item-info">
+                        <strong>${cita.mascota}</strong> — ${cita.servicio_nombre}
+                        <span class="estado-pill estado-${cita.estado}">${cita.estado}</span>
+                        <div class="cita-item-meta">
+                            Dueño: ${cita.dueno} · Fecha: ${cita.fecha} · Hora: ${cita.hora} · +${cita.puntos_ganados || 50} pts
+                        </div>
+                    </div>
+                    <div class="cita-item-acciones">
+                        <select class="select-estado-cita" data-cita-id="${cita.id}" aria-label="Cambiar estado de cita">
+                            <option value="Pendiente" ${cita.estado === "Pendiente" ? "selected" : ""}>Pendiente</option>
+                            <option value="Confirmada" ${cita.estado === "Confirmada" ? "selected" : ""}>Confirmada</option>
+                            <option value="Completada" ${cita.estado === "Completada" ? "selected" : ""}>Completada</option>
+                            <option value="Cancelada" ${cita.estado === "Cancelada" ? "selected" : ""}>Cancelada</option>
+                        </select>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        async function consultarApi(endpoint, opciones = {}) {
+            const resp = await fetch(endpoint, {
+                headers: { "Content-Type": "application/json" },
+                ...opciones
+            });
+            if (!resp.ok) {
+                const errData = await resp.json().catch(() => ({}));
+                throw new Error(errData.error || "Error en la respuesta del servidor");
+            }
+            return await resp.json();
+        }
+
+        async function sincronizarEstadoInicial() {
+            cargarLocal();
+            cargarUsuarioActivo();
+            renderizarTodo();
+            try {
+                const data = await consultarApi("api.php?action=estado");
+                if (data && data.ok) {
+                    estadoApp.cliente = data.cliente;
+                    estadoApp.citas = data.citas;
+                    guardarLocal();
+                    renderizarTodo();
+                    estadoConexionLabel.textContent = `Conectado a base de datos (${data.motor})`;
+                }
+            } catch (_) {
+                estadoConexionLabel.textContent = "Modo local activo (activa XAMPP/MySQL para conectar api.php)";
+            }
+        }
+
+        cuentaTabs.addEventListener("click", (e) => {
+            if (!e.target.classList.contains("btn-filtro")) return;
+            document.querySelectorAll("#cuentaTabs .btn-filtro").forEach(b => b.classList.remove("activo"));
+            e.target.classList.add("activo");
+            actualizarInterfazCuenta();
+        });
+
+        formCrearCuenta.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const nombre_completo = document.getElementById("regNombre").value.trim();
+            const correo = document.getElementById("regCorreo").value.trim().toLowerCase();
+            const telefono = document.getElementById("regTelefono").value.trim();
+            const contrasena = document.getElementById("regPassword").value;
+
+            if (!nombre_completo || !correo || !contrasena) {
+                mostrarToast("Completa todos los campos para crear tu cuenta.", true);
+                return;
+            }
+
+            try {
+                const res = await consultarApi("api.php?action=registrar_usuario", {
+                    method: "POST",
+                    body: JSON.stringify({ nombre_completo, correo, telefono, contrasena })
+                });
+                estadoApp.cliente = res.cliente;
+                estadoApp.citas = res.citas;
+                guardarLocal();
+                guardarUsuarioActivo(res.usuario_activo || { nombre_completo, correo, telefono });
+                formCrearCuenta.reset();
+                renderizarTodo();
+                mostrarToast(res.mensaje || `¡Cuenta creada para ${nombre_completo}!`);
+            } catch (err) {
+                if (err.message && err.message.includes("Ya existe una cuenta")) {
+                    mostrarToast(err.message, true);
+                    return;
+                }
+                const locales = obtenerUsuariosLocales();
+                if (locales.some(u => u.correo === correo)) {
+                    mostrarToast("Ya existe una cuenta registrada con ese correo.", true);
+                    return;
+                }
+                const nuevo = {
+                    id: Date.now(),
+                    nombre_completo,
+                    correo,
+                    telefono,
+                    contrasena,
+                    rol: "cliente",
+                    shilopuntos: estadoApp.cliente.shilopuntos,
+                    estado: "activo"
+                };
+                locales.push(nuevo);
+                guardarUsuariosLocales(locales);
+                guardarUsuarioActivo(nuevo);
+                formCrearCuenta.reset();
+                renderizarTodo();
+                mostrarToast(`¡Cuenta creada para ${nombre_completo}! Ya puedes ver las citas agendadas.`);
+            }
+        });
+
+        formIniciarSesion.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const correo = document.getElementById("loginCorreo").value.trim().toLowerCase();
+            const contrasena = document.getElementById("loginPassword").value;
+
+            try {
+                const res = await consultarApi("api.php?action=iniciar_sesion", {
+                    method: "POST",
+                    body: JSON.stringify({ correo, contrasena })
+                });
+                estadoApp.cliente = res.cliente;
+                estadoApp.citas = res.citas;
+                guardarLocal();
+                guardarUsuarioActivo(res.usuario_activo || { nombre_completo: correo, correo });
+                formIniciarSesion.reset();
+                renderizarTodo();
+                mostrarToast(res.mensaje || "Sesión iniciada.");
+            } catch (err) {
+                const locales = obtenerUsuariosLocales();
+                const encontrado = locales.find(u => u.correo === correo && u.contrasena === contrasena);
+                if (!encontrado) {
+                    mostrarToast(err.message || "Correo o contraseña incorrectos.", true);
+                    return;
+                }
+                guardarUsuarioActivo(encontrado);
+                formIniciarSesion.reset();
+                renderizarTodo();
+                mostrarToast(`Bienvenido/a de nuevo, ${encontrado.nombre_completo}.`);
+            }
+        });
+
+        btnToggleEditarCuenta.addEventListener("click", () => {
+            editarCuentaPanel.classList.toggle("hidden");
+        });
+
+        formEditarCuenta.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (!usuarioActivo) return;
+
+            const nombre_completo = document.getElementById("editNombre").value.trim();
+            const correo = document.getElementById("editCorreo").value.trim().toLowerCase();
+            const telefono = document.getElementById("editTelefono").value.trim();
+            const contrasena = document.getElementById("editPassword").value;
+
+            try {
+                const res = await consultarApi("api.php?action=actualizar_usuario", {
+                    method: "PATCH",
+                    body: JSON.stringify({
+                        id: usuarioActivo.id,
+                        nombre_completo,
+                        correo,
+                        telefono,
+                        contrasena
+                    })
+                });
+                guardarUsuarioActivo(res.usuario_activo || { ...usuarioActivo, nombre_completo, correo, telefono });
+                editarCuentaPanel.classList.add("hidden");
+                document.getElementById("editPassword").value = "";
+                renderizarTodo();
+                mostrarToast(res.mensaje || "Datos de cuenta actualizados.");
+            } catch (_) {
+                const locales = obtenerUsuariosLocales();
+                const idx = locales.findIndex(u => u.id === usuarioActivo.id);
+                if (idx !== -1) {
+                    locales[idx] = {
+                        ...locales[idx],
+                        nombre_completo,
+                        correo,
+                        telefono,
+                        ...(contrasena ? { contrasena } : {})
+                    };
+                    guardarUsuariosLocales(locales);
+                }
+                guardarUsuarioActivo({ ...usuarioActivo, nombre_completo, correo, telefono });
+                editarCuentaPanel.classList.add("hidden");
+                document.getElementById("editPassword").value = "";
+                renderizarTodo();
+                mostrarToast("Datos de tu cuenta actualizados.");
+            }
+        });
+
+        btnEliminarCuenta.addEventListener("click", async () => {
+            if (!usuarioActivo) return;
+            if (!confirm(`¿Seguro que deseas eliminar la cuenta de ${usuarioActivo.nombre_completo}?`)) return;
+
+            const idEliminar = usuarioActivo.id;
+            try {
+                const res = await consultarApi("api.php?action=eliminar_usuario", {
+                    method: "POST",
+                    body: JSON.stringify({ id: idEliminar })
+                });
+                guardarUsuarioActivo(null);
+                renderizarTodo();
+                mostrarToast(res.mensaje || "Cuenta eliminada.");
+            } catch (_) {
+                const locales = obtenerUsuariosLocales().filter(u => u.id !== idEliminar);
+                guardarUsuariosLocales(locales);
+                guardarUsuarioActivo(null);
+                renderizarTodo();
+                mostrarToast("Tu cuenta ha sido eliminada.");
+            }
+        });
+
+        btnCerrarSesion.addEventListener("click", () => {
+            guardarUsuarioActivo(null);
+            renderizarTodo();
+            mostrarToast("Sesión cerrada.");
+        });
+
+        serviceSelect.addEventListener("change", (e) => {
+            const val = e.target.value;
+            if (discounts[val]) {
+                discountTitle.textContent = discounts[val].title;
+                discountDesc.textContent = discounts[val].desc;
+                discountBanner.classList.remove("hidden");
+            } else {
+                discountBanner.classList.add("hidden");
+            }
+        });
+
+        appointmentForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const dueno = ownerInput.value.trim();
+            const mascota = petInput.value.trim();
+            const servicioCodigo = serviceSelect.value;
+            const fecha = dateInput.value;
+            const hora = timeInput.value;
+
+            if (!dueno || !mascota || !servicioCodigo || !fecha || !hora) {
+                mostrarToast("Completa todos los campos para agendar la cita.", true);
+                return;
+            }
+
+            const puntosGanados = servicioCodigo === "unas" ? 70 : 50;
+
+            try {
+                const res = await consultarApi("api.php?action=crear_cita", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        dueno,
+                        mascota,
+                        servicio_codigo: servicioCodigo,
+                        fecha,
+                        hora,
+                        id_usuario: usuarioActivo ? usuarioActivo.id : null
+                    })
+                });
+                estadoApp.cliente = res.cliente;
+                estadoApp.citas = res.citas;
+                guardarLocal();
+                renderizarTodo();
+                mostrarToast(res.mensaje || `¡Cita registrada! +${puntosGanados} ShiloPuntos.`);
+            } catch (_) {
+                const nuevaCita = {
+                    id: Date.now(),
+                    dueno,
+                    mascota,
+                    servicio_codigo: servicioCodigo,
+                    servicio_nombre: serviceNames[servicioCodigo] || servicioCodigo,
+                    fecha,
+                    hora,
+                    estado: "Confirmada",
+                    puntos_ganados: puntosGanados
+                };
+                estadoApp.citas.unshift(nuevaCita);
+                estadoApp.cliente.nombre = dueno;
+                estadoApp.cliente.shilopuntos += puntosGanados;
+                guardarLocal();
+                renderizarTodo();
+                mostrarToast(`¡Cita registrada con éxito! Has acumulado +${puntosGanados} ShiloPuntos.`);
+            }
+
+            appointmentForm.reset();
+            if (usuarioActivo && usuarioActivo.nombre_completo) {
+                ownerInput.value = usuarioActivo.nombre_completo;
+            }
+            discountBanner.classList.add("hidden");
+        });
+
+        listaCitasRegistradas.addEventListener("change", async (e) => {
+            if (!e.target.classList.contains("select-estado-cita")) return;
+            const idCita = Number(e.target.dataset.citaId);
+            const nuevoEstado = e.target.value;
+
+            try {
+                const res = await consultarApi("api.php?action=actualizar_estado", {
+                    method: "PATCH",
+                    body: JSON.stringify({ id: idCita, estado: nuevoEstado })
+                });
+                estadoApp.citas = res.citas;
+                guardarLocal();
+                renderizarTodo();
+                mostrarToast(res.mensaje || `Cita actualizada a ${nuevoEstado}.`);
+            } catch (_) {
+                const target = estadoApp.citas.find(c => Number(c.id) === idCita);
+                if (target) target.estado = nuevoEstado;
+                guardarLocal();
+                renderizarTodo();
+                mostrarToast(`Estado actualizado a ${nuevoEstado}.`);
+            }
+        });
+
+        document.getElementById("filtrosEstado").addEventListener("click", (e) => {
+            if (!e.target.classList.contains("btn-filtro")) return;
+            document.querySelectorAll("#filtrosEstado .btn-filtro").forEach(b => b.classList.remove("activo"));
+            e.target.classList.add("activo");
+            filtroActual = e.target.dataset.filtro;
+            renderizarTodo();
+        });
+
+        buscadorCitasInput.addEventListener("input", (e) => {
+            terminoBusqueda = e.target.value;
+            renderizarTodo();
+        });
+
+        addPointsBtn.addEventListener("click", async () => {
+            try {
+                const res = await consultarApi("api.php?action=sumar_puntos", {
+                    method: "POST",
+                    body: JSON.stringify({ puntos: 20 })
+                });
+                estadoApp.cliente = res.cliente;
+                guardarLocal();
+                renderizarTodo();
+                mostrarToast(res.mensaje || "¡Sumaste +20 ShiloPuntos!");
+            } catch (_) {
+                estadoApp.cliente.shilopuntos += 20;
+                guardarLocal();
+                renderizarTodo();
+                mostrarToast("¡Sumaste +20 ShiloPuntos!");
+            }
+        });
+
+        document.querySelectorAll(".btn-canje").forEach(btn => {
+            btn.addEventListener("click", async () => {
+                const costo = Number(btn.dataset.costo);
+                const premio = btn.dataset.premio;
+
+                if (estadoApp.cliente.shilopuntos < costo) {
+                    mostrarToast(`Necesitas ${costo} ShiloPuntos para canjear "${premio}".`, true);
+                    return;
+                }
+
+                try {
+                    const res = await consultarApi("api.php?action=canjear_premio", {
+                        method: "POST",
+                        body: JSON.stringify({ costo, premio })
+                    });
+                    estadoApp.cliente = res.cliente;
+                    guardarLocal();
+                    renderizarTodo();
+                    mostrarToast(res.mensaje || `¡Canjeaste ${premio}!`);
+                } catch (_) {
+                    estadoApp.cliente.shilopuntos -= costo;
+                    guardarLocal();
+                    renderizarTodo();
+                    mostrarToast(`¡Canjeaste "${premio}" por ${costo} ShiloPuntos!`);
+                }
+            });
+        });
+
+        sincronizarEstadoInicial();
+    </script>
+</body>
+</html>
